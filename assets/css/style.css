@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Aditya Sharma — Minimal Duke Silver & Blue Single-Screen Homepage
+   Zero borders/dividers, restrained academic typography, icon-only sidebar links.
+   ========================================================================== */
+
+:root {
+  --bg: #ECEFF4;
+  --duke-navy: #012169;
+  --duke-royal: #00539B;
+  --ink: #16294B;
+  --ink-muted: #4D5E7A;
+
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.62;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--duke-royal);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--duke-royal);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 83, 155, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--duke-navy);
+  text-decoration-color: var(--duke-navy);
+}
+
+/* Single-Screen Centered Layout — Zero Visible Lines */
+.page-wrap {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 2.25rem;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Left Identity Column */
+.sidebar {
+  text-align: center;
+}
+
+.avatar {
+  display: block;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 0.95rem;
+}
+
+.site-name {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--duke-navy);
+}
+
+.site-role {
+  margin: 0 0 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.site-affiliation {
+  margin: 0 0 1.05rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Icon-Only Contact / Profile Row */
+.icon-links {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--duke-navy);
+  text-decoration: none;
+  opacity: 0.82;
+  transition: opacity 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.icon-link:hover {
+  color: var(--duke-royal);
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.icon-link svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+/* Right Prose Column (No Headers, No Lines) */
+.content {
+  min-width: 0;
+}
+
+.content p {
+  margin: 0 0 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.64;
+  color: var(--ink);
+}
+
+.content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 740px) {
+  .page-wrap {
+    align-items: center;
+    padding: 0.9rem 1rem;
+  }
+
+  .page-shell {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 0.85rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    grid-row: 1 / 5;
+  }
+
+  .site-name {
+    font-size: 1.18rem;
+    margin-bottom: 0.05rem;
+  }
+
+  .site-role {
+    font-size: 0.75rem;
+    margin-bottom: 0.04rem;
+  }
+
+  .site-affiliation {
+    font-size: 0.71rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .icon-links {
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
+
+  .icon-link {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .content p {
+    font-size: 0.74rem;
+    line-height: 1.44;
+    margin-bottom: 0.5rem;
+  }
+}
