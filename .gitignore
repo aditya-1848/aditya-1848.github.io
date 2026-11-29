@@ -1,0 +1,16 @@
+# Exclude source dossier and raw/local working copies
+Portfolio Website Implementation Dossier.pdf
+*Dossier*.pdf
+Headshot copy.jpg
+assets/docs/Main_Resume copy.pdf
+assets/docs/Resume_new.pdf
+assets/docs/Untitled document.pdf
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+__pycache__/
